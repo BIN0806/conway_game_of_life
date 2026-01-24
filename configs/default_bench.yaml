@@ -1,0 +1,30 @@
+# Standard hardware stress test configuration
+# Target: 4096x4096 grid, 1000 generations for performance benchmarking
+
+grid:
+  width: 4096
+  height: 4096
+  initial_distribution: "gaussian"
+  distribution_params:
+    center: [2048, 2048]
+    std: 512.0
+
+simulation:
+  generations: 1000
+  headless: true  # No visualization for maximum performance
+
+engines:
+  - "py_naive"
+  - "py_numpy"
+  - "cy_serial"
+  - "cy_parallel"
+  - "py_nogil"
+
+monitoring:
+  collect_system_stats: true
+  sample_interval: 0.1  # seconds
+
+output:
+  generate_json_report: true
+  generate_html_report: false
+  report_directory: "data/reports"
